@@ -41,14 +41,10 @@ app.get('/api/contacts/:id', (request, response, next) => {
 })
 
 app.post('/api/contacts', (request, response, next) => {
-  const body = request.body || {}
+  const body = request.body
 
-  if (!body.name) {
-    return response.status(400).json({ error: 'name missing' })
-  }
-
-  if (!body.number) {
-    return response.status(400).json({ error: 'number missing' })
+  if (!body.content) {
+    return response.status(400).json({ error: 'content missing' })
   }
 
   const contact = new Contact({
@@ -60,11 +56,11 @@ app.post('/api/contacts', (request, response, next) => {
     .then(savedContact => {
       response.json(savedContact)
     })
-    .catch(next)
+    .catch(error => next(error))
 })
 
 app.put('/api/contacts/:id', (request, response, next) => {
-  const body = request.body || {}
+  const body = request.body
 
   if (!body.name) {
     return response.status(400).json({ error: 'name missing' })
@@ -90,7 +86,7 @@ app.put('/api/contacts/:id', (request, response, next) => {
 
       response.json(updatedContact)
     })
-    .catch(next)
+    .catch(error => next(error))
 })
 
 app.delete('/api/contacts/:id', (request, response, next) => {
@@ -113,11 +109,11 @@ const unknownEndpoint = (request, response) => {
 app.use(unknownEndpoint)
 
 const errorHandler = (error, request, response, next) => {
+  console.log(error)
+  
   if (error.name === 'CastError' && error.path === '_id') {
     return response.status(400).json({ error: 'malformatted id' })
-  }
-
-  if (error.name === 'ValidationError') {
+  } else if (error.name === 'ValidationError') {
     return response.status(400).json({ error: error.message })
   }
 
