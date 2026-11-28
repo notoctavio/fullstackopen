@@ -16,6 +16,7 @@ mongoose.connect(url, { family: 4 })
 const contactSchema = new mongoose.Schema({
     name: {
         type: String,
+        minlength: 3,
         required: true
     },
     number: {
