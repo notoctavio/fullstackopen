@@ -108,7 +108,7 @@ const App = () => {
           setError(
             isMissing
               ? `Information of ${existingContact.name} has already been removed from server`
-              : 'Failed to update the contact. Please try again.'
+              : error.response?.data?.error || 'Failed to update the contact. Please try again.'
           )
           setTimeout(() => {
             setError(null)
@@ -138,8 +138,13 @@ const App = () => {
         }, 5000)
         return returnedContact
       })
-      .catch(() => {
-        alert('Failed to add the contact. Please try again.')
+      .catch(error => {
+        console.error(error.response?.data?.error)
+
+        setError(error.response?.data?.error || 'Failed to add the contact. Please try again.')
+        setTimeout(() => {
+          setError(null)
+        }, 5000)
         return null
       })
       .finally(() => {
