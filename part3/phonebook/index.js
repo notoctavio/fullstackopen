@@ -25,7 +25,7 @@ app.get('/api/contacts', (request, response, next) => {
     .then(contacts => {
       response.json(contacts)
     })
-    .catch(next)
+    .catch(error => next(error))
 })
 
 app.get('/api/contacts/:id', (request, response, next) => {
@@ -37,7 +37,7 @@ app.get('/api/contacts/:id', (request, response, next) => {
 
       response.json(contact)
     })
-    .catch(next)
+    .catch(error => next(error))
 })
 
 app.post('/api/contacts', (request, response, next) => {
