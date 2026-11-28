@@ -43,8 +43,10 @@ app.get('/api/contacts/:id', (request, response, next) => {
 app.post('/api/contacts', (request, response, next) => {
   const body = request.body
 
-  if (!body.content) {
-    return response.status(400).json({ error: 'content missing' })
+  if (!body.name) {
+    return response.status(400).json({ error: 'name missing' })
+  } else if (!body.number) {
+    return response.status(400).json({ error: 'number missing' })
   }
 
   const contact = new Contact({
@@ -110,7 +112,7 @@ app.use(unknownEndpoint)
 
 const errorHandler = (error, request, response, next) => {
   console.log(error)
-  
+
   if (error.name === 'CastError' && error.path === '_id') {
     return response.status(400).json({ error: 'malformatted id' })
   } else if (error.name === 'ValidationError') {

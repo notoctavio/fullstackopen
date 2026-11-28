@@ -1,11 +1,10 @@
-const  mongoose = require('mongoose');
+const mongoose = require('mongoose')
 
-mongoose.set('strictQuery', false);
+mongoose.set('strictQuery', false)
 
-const url = process.env.MONGODB_URI;
+const url = process.env.MONGODB_URI
 
-console.log('Connecting to MongoDB');
-
+console.log('Connecting to MongoDB')
 mongoose.connect(url, { family: 4 })
     .then(() => {
         console.log('Connected to MongoDB')
@@ -15,8 +14,15 @@ mongoose.connect(url, { family: 4 })
     });
 
 const contactSchema = new mongoose.Schema({
-    name: String,
-    number: String,
+    name: {
+        type: String,
+        required: true
+    },
+    number: {
+        type: String,
+        minlength: 8,
+        required: true
+    }
 });
 
 contactSchema.set('toJSON', {
