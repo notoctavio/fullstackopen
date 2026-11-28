@@ -1,5 +1,4 @@
 require('dotenv').config()
-
 const express = require('express')
 const Contact = require('./models/contact')
 
@@ -20,7 +19,6 @@ app.use(requestLogger)
 app.get('/', (request, response) => {
   response.send('<h1>Hello World!</h1>')
 })
-
 
 app.get('/api/contacts', (request, response, next) => {
   Contact.find({})
