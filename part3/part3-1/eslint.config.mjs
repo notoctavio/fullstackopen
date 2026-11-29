@@ -1,5 +1,7 @@
 import globals from 'globals'
 import js from '@eslint/js'
+import stylisticJs from '@stylistic/eslint-plugin'
+
 
 export default [
   js.configs.recommended,
@@ -9,6 +11,15 @@ export default [
       sourceType: 'commonjs',
       globals: { ...globals.node },
       ecmaVersion: 'latest',
+    plugins: {
+      stylistic: stylisticJs,
+    },
+    rules: {
+      '@stylistic/js/indent': ['error', 2],
+      '@stylistic/js/quotes': ['error', 'single'],
+      '@stylistic/js/semi': ['error', 'never'],
+      '@stylistic/js/linebreak-style': ['error', 'unix'],
+    },
     },
   },
 ]
