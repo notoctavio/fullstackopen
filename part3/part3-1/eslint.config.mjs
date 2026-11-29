@@ -21,4 +21,7 @@ export default [
       '@stylistic/js/linebreak-style': ['error', 'unix'],
     },
   },
+  {
+    ignores: ['dist/**'],
+  },
 ]
