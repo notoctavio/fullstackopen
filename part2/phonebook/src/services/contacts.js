@@ -1,5 +1,5 @@
 import axios from 'axios'
-const baseURL = '/api/contacts'
+const baseURL = '/api/persons'
 
 const getAll = () => {
     console.log('Fetching all contacts...')

@@ -1,5 +1,5 @@
 {
-  "name": "backend",
+  "name": "notes-backend",
   "version": "0.0.1",
   "description": "",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "test": "echo \\\"Error: no test specified\\\" && exit 1",
     "dev": "node --watch index.js",
     "lint": "eslint .",
-    "build:ui": "rm -rf dist && cd ../../part2/phonebook && npm run build && cp -r dist ../../part3/phonebook",
+    "build:ui": "npm --prefix ../frontend run build && rm -rf dist && cp -R ../frontend/dist dist",
     "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push"
   },
   "dependencies": {

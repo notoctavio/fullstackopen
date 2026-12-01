@@ -20,7 +20,7 @@ app.get('/', (request, response) => {
   response.send('<h1>Hello World!</h1>')
 })
 
-app.get('/api/contacts', (request, response, next) => {
+app.get('/api/persons', (request, response, next) => {
   Contact.find({})
     .then(contacts => {
       response.json(contacts)
@@ -28,7 +28,7 @@ app.get('/api/contacts', (request, response, next) => {
     .catch(error => next(error))
 })
 
-app.get('/api/contacts/:id', (request, response, next) => {
+app.get('/api/persons/:id', (request, response, next) => {
   Contact.findById(request.params.id)
     .then(contact => {
       if (!contact) {
@@ -40,7 +40,7 @@ app.get('/api/contacts/:id', (request, response, next) => {
     .catch(error => next(error))
 })
 
-app.post('/api/contacts', (request, response, next) => {
+app.post('/api/persons', (request, response, next) => {
   const body = request.body
 
   if (!body.name) {
@@ -61,7 +61,7 @@ app.post('/api/contacts', (request, response, next) => {
     .catch(error => next(error))
 })
 
-app.put('/api/contacts/:id', (request, response, next) => {
+app.put('/api/persons/:id', (request, response, next) => {
   const body = request.body
 
   if (!body.name) {
@@ -91,7 +91,7 @@ app.put('/api/contacts/:id', (request, response, next) => {
     .catch(error => next(error))
 })
 
-app.delete('/api/contacts/:id', (request, response, next) => {
+app.delete('/api/persons/:id', (request, response, next) => {
   Contact.findByIdAndDelete(request.params.id)
     .then(deletedContact => {
       if (!deletedContact) {
