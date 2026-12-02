@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:3001
+
+POST {{baseUrl}}/api/blogs
+Content-Type: application/json
+
+{
+  "title": "Learning Express",
+  "author": "Alex",
+  "url": "https://example.com/learning-express",
+  "likes": 0
+}
+
+###
+
+GET {{baseUrl}}/api/blogs
