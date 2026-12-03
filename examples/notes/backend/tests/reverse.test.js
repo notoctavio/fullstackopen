@@ -17,7 +17,6 @@ test('reverse of react', () => {
 
 test('reverse of releveler', () => {
     const result = reverse('releveler')
-
+     
     assert.strictEqual(result, 'releveler')
 })
-
