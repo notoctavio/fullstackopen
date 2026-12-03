@@ -12,7 +12,8 @@
     "dev": "node --watch index.js",
     "lint": "eslint .",
     "build:ui": "npm --prefix ../frontend run build && rm -rf dist && cp -R ../frontend/dist dist",
-    "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push"
+    "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push",
+    "test": "node --test"
   },
   "dependencies": {
     "cors": "^2.8.6",
