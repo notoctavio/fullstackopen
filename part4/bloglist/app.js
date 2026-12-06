@@ -18,6 +18,7 @@ mongoose.connect(config.MONGODB_URI, {
     logger.error('Error connecting to MongoDB:', error.message)
   })
 
+// These middleware functions are executed for every request.
 app.use(express.json())
 app.use(middleware.requestLogger)
 app.use('/api/blogs', blogsRouter)
