@@ -7,12 +7,12 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
+    "start": "NODE_ENV=production node index.js",
+    "dev": "NODE_ENV=development node --watch index.js",
     "lint": "eslint .",
     "build:ui": "npm --prefix ../frontend run build && rm -rf dist && cp -R ../frontend/dist dist",
     "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push",
-    "test": "node --test"
+    "test": "NODE_ENV=testnode --test"
   },
   "dependencies": {
     "cors": "^2.8.6",
